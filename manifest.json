@@ -1,0 +1,62 @@
+{
+  "name": "advanced-dynamic-rendering-skill",
+  "id": "advanced_dynamic_rendering",
+  "version": "0.1.0",
+  "description": "Agent skill for generating advanced dynamic pages (SSR/SSG/ISR/Edge/Personalization) and related API/route templates for modern frameworks (Next.js primary).",
+  "entrypoint": "http://localhost:3000/invoke",
+  "methods": [
+    {
+      "name": "generatePage",
+      "description": "Generate a page file (SSR/SSG/ISR/Edge) and optionally an API data route. Returns files to write and metadata.",
+      "input_schema": {
+        "type": "object",
+        "required": ["framework","pageType","route"],
+        "properties": {
+          "framework": { "type": "string", "enum": ["next","nuxt","sveltekit","astro"] },
+          "pageType": { "type": "string", "enum": ["ssr","ssg","isr","edge"] },
+          "route": { "type": "string" },
+          "dataSchema": { "type": "object" },
+          "personalization": { "type": "boolean" },
+          "authRequired": { "type": "boolean" }
+        }
+      }
+    },
+    {
+      "name": "generateAPI",
+      "description": "Generate backend API route (REST) or GraphQL resolver for data fetching.",
+      "input_schema": {
+        "type": "object",
+        "required": ["framework","path"],
+        "properties": {
+          "framework": { "type":"string" },
+          "path": { "type":"string" },
+          "db": { "type":"string" },
+          "authRequired": { "type":"boolean" }
+        }
+      }
+    },
+    {
+      "name": "setRenderingStrategy",
+      "description": "Return recommendations and concrete headers/middleware for caching and edge strategies given page characteristics.",
+      "input_schema": {
+        "type":"object",
+        "required":["pageType","cachePolicy"],
+        "properties": {
+          "pageType": {"type":"string"},
+          "cachePolicy": {"type":"string"}
+        }
+      }
+    },
+    {
+      "name": "generateDeployConfig",
+      "description": "Return sample deployment config for Vercel / Cloudflare / Netlify for the generated artifacts.",
+      "input_schema": {
+        "type":"object",
+        "properties": {
+          "platform": {"type":"string","enum":["vercel","cloudflare","netlify"]},
+          "framework": {"type":"string"}
+        }
+      }
+    }
+  ]
+}

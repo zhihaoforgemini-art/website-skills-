@@ -1,0 +1,19 @@
+# Demo prompt for agent to call the skill
+
+Tool: advanced_dynamic_rendering (invoke HTTP POST to http://localhost:3000/invoke)
+
+Action: generatePage
+Payload:
+{
+  "framework": "next",
+  "pageType": "edge",
+  "route": "/profile",
+  "personalization": true,
+  "dataSchema": {
+    "user": { "id": "string", "name": "string" }
+  }
+}
+
+Expected behavior:
+- The tool returns a file for pages/api/profile.ts (edge route) and metadata with caching and deploy recommendations.
+- Agent should write the returned files into the repo and open a PR or local patch.
